@@ -1,0 +1,21 @@
+{
+  "name": "Mini Panetones x6",
+  "category": "panetones",
+  "price": 39,
+  "size": "6 × 100 g",
+  "short": "Seis panetones individuales para regalar o repartir.",
+  "description": "Seis porciones individuales, cada una en su empaque. Prácticos para regalos y detalles de oficina.",
+  "ingredients": [
+    "Masa madre",
+    "Fruta confitada",
+    "Pasas"
+  ],
+  "featured": false,
+  "order": 4,
+  "art": {
+    "kind": "box",
+    "bg": "#EAC9A8",
+    "main": "#A8232F",
+    "accent": "#E3AC3B"
+  }
+}

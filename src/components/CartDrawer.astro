@@ -1,0 +1,17 @@
+---
+import Icon from './Icon.astro';
+---
+<div class="drawer-shade" id="shade"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Mi pedido" aria-hidden="true" data-shop="/tienda/">
+  <div class="drawer-head">
+    <h2 class="display">Mi pedido</h2>
+    <button class="icon-btn" type="button" id="closeCart" aria-label="Cerrar"><Icon name="close" /></button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot" hidden>
+    <div class="cart-total"><span>Total estimado</span><strong id="cartTotal">S/ 0</strong></div>
+    <p class="cart-note">No se cobra en la web. Enviamos tu pedido por WhatsApp y coordinamos el pago y la entrega allí.</p>
+    <button class="btn btn-solid btn-block" type="button" id="checkout"><Icon name="whatsapp" />Enviar pedido por WhatsApp</button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>

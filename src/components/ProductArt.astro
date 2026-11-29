@@ -1,0 +1,43 @@
+---
+// Muestra la foto del producto si existe; si no, dibuja una ilustración con los colores del producto.
+// Cuando tengas fotos reales, solo agrega "image" en el JSON del producto.
+interface Props { art: { kind: 'bag' | 'box' | 'jar' | 'tin'; bg: string; main: string; accent: string }; image?: string; name: string; eager?: boolean; }
+const { art, image, name, eager = false } = Astro.props;
+const { kind, main, accent } = art;
+---
+{image ? (
+  <img src={image} alt={name} width="800" height="800" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+) : (
+  <svg viewBox="0 0 200 200" role="img" aria-label={name}>
+    <ellipse cx="100" cy="182" rx="62" ry="8" fill="#2A160E" opacity=".18" />
+    {kind === 'bag' && (<>
+      <path d="M52 34h96l8 140a8 8 0 0 1-8 8H52a8 8 0 0 1-8-8L52 34Z" fill={main} />
+      <path d="M52 34h96v14H52z" fill={accent} opacity=".9" />
+      <path d="M58 40h84M58 44h84" stroke="#FFF5E8" stroke-width="1.4" opacity=".6" />
+      <rect x="64" y="84" width="72" height="62" rx="10" fill="#FFF5E8" />
+      <g transform="translate(83 98) scale(1.0)" fill="none" stroke={accent} stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M2 25 13 6l5 8 3-4 11 15z" /></g>
+      <path d="M72 138h56" stroke={main} stroke-width="3" stroke-linecap="round" />
+    </>)}
+    {kind === 'box' && (<>
+      <rect x="34" y="62" width="132" height="112" rx="10" fill={main} />
+      <rect x="34" y="62" width="132" height="22" rx="8" fill={accent} />
+      <rect x="92" y="62" width="16" height="112" fill="#FFF5E8" opacity=".85" />
+      <path d="M100 62c-16-22-38-18-30-6 5 8 20 6 30 6Zm0 0c16-22 38-18 30-6-5 8-20 6-30 6Z" fill={accent} />
+      <rect x="60" y="112" width="80" height="40" rx="8" fill="#FFF5E8" />
+      <g transform="translate(83 118) scale(.95)" fill="none" stroke={main === '#FFF5E8' ? accent : main} stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M2 25 13 6l5 8 3-4 11 15z" /></g>
+    </>)}
+    {kind === 'jar' && (<>
+      <rect x="62" y="30" width="76" height="26" rx="8" fill={accent} />
+      <path d="M58 56h84a10 10 0 0 1 10 10v100a12 12 0 0 1-12 12H60a12 12 0 0 1-12-12V66a10 10 0 0 1 10-10Z" fill={main} />
+      <rect x="62" y="86" width="76" height="66" rx="10" fill="#FFF5E8" />
+      <g transform="translate(83 102) scale(1)" fill="none" stroke={main} stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M2 25 13 6l5 8 3-4 11 15z" /></g>
+      <path d="M62 66h12" stroke="#FFF5E8" stroke-width="4" stroke-linecap="round" opacity=".5" />
+    </>)}
+    {kind === 'tin' && (<>
+      <rect x="46" y="48" width="108" height="128" rx="14" fill={main} />
+      <rect x="40" y="38" width="120" height="24" rx="10" fill={accent} />
+      <rect x="62" y="92" width="76" height="60" rx="10" fill="#FFF5E8" />
+      <g transform="translate(83 104) scale(1)" fill="none" stroke={main} stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M2 25 13 6l5 8 3-4 11 15z" /></g>
+    </>)}
+  </svg>
+)}

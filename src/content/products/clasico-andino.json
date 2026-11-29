@@ -1,0 +1,27 @@
+{
+  "name": "Mont Panettone Clásico Andino",
+  "category": "panetones",
+  "price": 58,
+  "size": "900 g",
+  "short": "Panetón de masa madre con semillas, cereales andinos, cacao, arándanos y frutos secos.",
+  "description": "La tradición del panetón con un toque andino: masa madre fermentada con calma, semillas, cereales andinos, cacao, arándanos y frutos secos. Ideal para compartir en la mesa.",
+  "ingredients": [
+    "Masa madre",
+    "Quinua",
+    "Kiwicha",
+    "Cacao",
+    "Arándanos",
+    "Frutos secos",
+    "Semillas"
+  ],
+  "featured": true,
+  "order": 1,
+  "art": {
+    "kind": "bag",
+    "bg": "#F6D9B0",
+    "main": "#C98A4B",
+    "accent": "#A8232F"
+  },
+  "tag": "Más pedido",
+  "image": "/img/bolsa-concepto.webp"
+}

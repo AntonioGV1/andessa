@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import ProductArt from '../../components/ProductArt.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE, CATEGORIES } from '../../config/site';
+
+// Astro crea una página por cada archivo de src/content/products/
+export async function getStaticPaths() {
+  const all = await getCollection('products');
+  return all.map((p) => ({ params: { slug: p.id }, props: { p, related: all.filter((r) => r.id !== p.id && r.data.category === p.data.category).slice(0, 4) } }));
+}
+const { p, related } = Astro.props;
+const d = p.data;
+const cat = CATEGORIES.find((c) => c.id === d.category)?.label;
+---
+<Layout title={d.name} description={d.short}>
+  <div class="wrap">
+    <div class="pdp">
+      <div class="pdp-art" style={`background:${d.art.bg}`}>
+        <ProductArt art={d.art} image={d.image} name={d.name} eager />
+      </div>
+      <div class="pdp-info">
+        <p class="crumbs"><a href="/tienda/">Tienda</a> / {cat}</p>
+        <p class="accent">{cat}</p>
+        <h1 class="display">{d.name}</h1>
+        <div class="pdp-price"><span class="price">{SITE.currency} {d.price}</span><span>{d.size}</span></div>
+        <p>{d.description}</p>
+        <h2>Ingredientes</h2>
+        <ul class="ing-list">{d.ingredients.map((i) => <li>{i}</li>)}</ul>
+        <div class="buy-box">
+          <div class="buy-row">
+            <div class="qty" aria-label="Cantidad"><button type="button" data-qty="-1" aria-label="Menos">−</button><span id="pdpQty">1</span><button type="button" data-qty="1" aria-label="Más">+</button></div>
+            <button class="btn btn-solid" type="button" data-add={p.id} data-name={d.name} data-price={d.price} data-size={d.size} data-img={d.image ?? ''} data-bg={d.art.bg}><Icon name="plus" />Agregar al pedido</button>
+          </div>
+          <button class="btn btn-ghost btn-block" type="button" data-buy-one={p.id} data-name={d.name} data-price={d.price} data-size={d.size}><Icon name="whatsapp" />Pedir solo este por WhatsApp</button>
+        </div>
+        <p class="pdp-note">El pago y la entrega se coordinan por WhatsApp. Producto de ejemplo para el prototipo.</p>
+      </div>
+    </div>
+    {related.length > 0 && (
+      <section style="padding-bottom: clamp(3rem, 7vw, 6rem)">
+        <div class="section-head"><div><p class="accent">también te puede gustar</p><h2 class="display" data-reveal>Más de {cat}</h2></div></div>
+        <div class="grid">{related.map((r) => <ProductCard id={r.id} data={r.data} />)}</div>
+      </section>
+    )}
+  </div>
+</Layout>

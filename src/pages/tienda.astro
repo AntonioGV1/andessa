@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { CATEGORIES } from '../config/site';
+
+const all = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
+---
+<Layout title="Tienda" description="Todos los productos de Andessa.">
+  <div class="wrap page-top">
+    <p class="accent">catálogo</p>
+    <h1 class="display" data-reveal>Tienda</h1>
+  </div>
+  <section class="wrap" style="padding-bottom: clamp(3rem, 7vw, 6rem)">
+    <div class="filters" role="group" aria-label="Filtrar por categoría">
+      <button class="chip" type="button" data-filter="todos" aria-pressed="true">Todos</button>
+      {CATEGORIES.map((c) => <button class="chip" type="button" data-filter={c.id} aria-pressed="false">{c.label}</button>)}
+    </div>
+    <div class="grid">
+      {all.map((p) => <ProductCard id={p.id} data={p.data} />)}
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,25 @@
+{
+  "name": "Mont Protein",
+  "category": "bebidas",
+  "price": 85,
+  "size": "450 g",
+  "short": "Mezcla en polvo para bebida instantánea con almendra y arándano.",
+  "description": "Mezcla en polvo para bebida instantánea a base de proteína de suero de leche, leche descremada, almendra, arándano y calostro, con insumos liofilizados. Se prepara en un momento.",
+  "ingredients": [
+    "Proteína de suero de leche",
+    "Leche descremada",
+    "Almendra",
+    "Arándano",
+    "Calostro"
+  ],
+  "tag": "Nuevo",
+  "featured": true,
+  "order": 3,
+  "image": "/img/mont-protein.webp",
+  "art": {
+    "kind": "tin",
+    "bg": "#EAD3B8",
+    "main": "#4B2B1B",
+    "accent": "#E3AC3B"
+  }
+}

@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+import { SITE, NAV } from '../config/site';
+const path = Astro.url.pathname;
+---
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href="/" aria-label={`${SITE.name}, inicio`}><Icon name="mountain" />{SITE.name}</a>
+    <nav class="nav" aria-label="Principal">
+      {NAV.map((n) => <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>)}
+    </nav>
+    <div class="hdr-actions">
+      <button class="cart-btn" type="button" id="openCart" aria-label="Abrir pedido"><Icon name="cart" /><span class="lbl">Mi pedido</span><span class="cart-count" id="cartCount" data-n="0">0</span></button>
+    </div>
+  </div>
+</header>

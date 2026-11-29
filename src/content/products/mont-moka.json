@@ -1,0 +1,23 @@
+{
+  "name": "Mont Moka",
+  "category": "bebidas",
+  "price": 70,
+  "size": "Bolsa",
+  "short": "Café mocaccino instantáneo en polvo, en bolsa y sobre individual.",
+  "description": "Mezcla en polvo para preparar bebida instantánea de café mocaccino, con insumos liofilizados. Viene en bolsa y también en sobres individuales.",
+  "ingredients": [
+    "Café",
+    "Leche descremada",
+    "Cacao"
+  ],
+  "tag": "Nuevo",
+  "featured": false,
+  "order": 4,
+  "image": "/img/mont-moka.webp",
+  "art": {
+    "kind": "bag",
+    "bg": "#E3C2A3",
+    "main": "#2A160E",
+    "accent": "#C98A4B"
+  }
+}

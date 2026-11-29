@@ -1,0 +1,10 @@
+---
+import Icon from './Icon.astro';
+import { SITE } from '../config/site';
+---
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <a class="logo" href="/"><Icon name="mountain" />{SITE.name}</a>
+    <small>© {new Date().getFullYear()} {SITE.name}. Precios y productos de ejemplo para el prototipo.</small>
+  </div>
+</footer>

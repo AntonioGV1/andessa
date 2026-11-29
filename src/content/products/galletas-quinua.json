@@ -1,0 +1,22 @@
+{
+  "name": "Galletas de Quinua",
+  "category": "galletas",
+  "price": 18,
+  "size": "200 g",
+  "short": "Galletas crocantes con quinua y un toque de canela.",
+  "description": "Galletas horneadas con quinua y canela. Se disfrutan con café o té.",
+  "ingredients": [
+    "Harina de trigo",
+    "Quinua",
+    "Canela",
+    "Mantequilla"
+  ],
+  "featured": true,
+  "order": 5,
+  "art": {
+    "kind": "bag",
+    "bg": "#EDCDB0",
+    "main": "#E3AC3B",
+    "accent": "#4B2B1B"
+  }
+}

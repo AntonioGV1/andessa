@@ -1,0 +1,84 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Marquee from '../components/Marquee.astro';
+import Icon from '../components/Icon.astro';
+
+const all = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
+const featured = all.filter((p) => p.data.featured).slice(0, 4);
+---
+<Layout>
+  <section class="hero" aria-label="Andessa">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="peaks" aria-hidden="true">
+      <svg viewBox="0 0 1440 500" preserveAspectRatio="none"><path class="peak-far" d="M0 420 120 300 210 360 360 170 470 300 560 240 700 380 860 190 980 320 1100 260 1250 360 1360 270 1440 330V500H0Z"/></svg>
+      <svg viewBox="0 0 1440 500" preserveAspectRatio="none"><path class="peak-near" d="M0 462 150 360 260 410 420 300 560 420 720 340 900 440 1040 350 1200 430 1330 370 1440 420V500H0Z"/></svg>
+    </div>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="accent">andessa · masa madre</p>
+        <h1 class="display" aria-label="Del Ande a tu mesa">
+          <span class="line"><span>Del Ande</span></span>
+          <span class="line"><span>a tu mesa</span></span>
+        </h1>
+        <p class="lead">Panetones de masa madre y productos con ingredientes andinos. Elige lo que quieras y envía tu pedido por WhatsApp.</p>
+        <div class="hero-cta">
+          <a class="btn btn-solid" href="/tienda/">Ver la tienda</a>
+          <button class="btn btn-ghost" type="button" data-open-cart><Icon name="cart" />Mi pedido</button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="/img/bolsa-hero.webp" width="1100" height="936" alt="Mont Panettone Masa Madre, Clásico andino, de Andessa" fetchpriority="high" decoding="async" />
+      </div>
+    </div>
+  </section>
+
+  <Marquee />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="accent">lo más pedido</p>
+          <h2 class="display" data-reveal>Para empezar</h2>
+        </div>
+        <a class="btn btn-ghost" href="/tienda/">Ver todo ({all.length})</a>
+      </div>
+      <div class="grid">
+        {featured.map((p) => <ProductCard id={p.id} data={p.data} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section story" id="historia">
+    <div class="wrap story-grid">
+      <div class="story-art"><img src="/img/paneton-rebanada.webp" width="900" height="900" alt="Rebanada de panetón de masa madre" loading="lazy" decoding="async" /></div>
+      <div>
+        <p class="accent">nuestra historia</p>
+        <h2 class="display" data-reveal>Masa madre con calma</h2>
+        <p>Andessa nace de una idea simple: llevar a la mesa el panetón de siempre con un toque de los Andes. Fermentamos con masa madre, sin apuro, y sumamos semillas, cereales andinos, cacao, arándanos y frutos secos.</p>
+        <p>Este texto es un ejemplo para el prototipo. Aquí va la historia real de la marca.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="como-pedir">
+    <div class="wrap">
+      <div class="section-head"><div><p class="accent">sin vueltas</p><h2 class="display" data-reveal>Cómo pedir</h2></div></div>
+      <div class="how-grid">
+        <div class="how-step"><h3>Elige</h3><p>Agrega tus productos al pedido desde la tienda.</p></div>
+        <div class="how-step"><h3>Envía</h3><p>Con un toque, tu pedido llega armado a nuestro WhatsApp.</p></div>
+        <div class="how-step"><h3>Coordina</h3><p>Confirmamos disponibilidad, pago y entrega por el mismo chat.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <p class="accent">¿listo?</p>
+      <h2 class="display">Haz tu pedido</h2>
+      <a class="btn btn-light" href="/tienda/">Ir a la tienda</a>
+    </div>
+  </section>
+</Layout>

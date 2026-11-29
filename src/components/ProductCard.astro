@@ -1,0 +1,23 @@
+---
+import ProductArt from './ProductArt.astro';
+import Icon from './Icon.astro';
+import { SITE, CATEGORIES } from '../config/site';
+interface Props { id: string; data: any; }
+const { id, data } = Astro.props;
+const cat = CATEGORIES.find((c) => c.id === data.category)?.label;
+---
+<article class="card" data-cat={data.category}>
+  <div class="card-art" style={`background:${data.art.bg}`}>
+    {data.tag && <span class="tag">{data.tag}</span>}
+    <ProductArt art={data.art} image={data.image} name={data.name} />
+  </div>
+  <div class="card-body">
+    <span class="card-cat">{cat}</span>
+    <h3 class="card-name"><a class="card-link" href={`/producto/${id}/`} style="text-decoration:none">{data.name}</a></h3>
+    <p class="card-short">{data.short}</p>
+    <div class="card-foot">
+      <span class="price">{SITE.currency} {data.price}</span>
+      <button class="card-add" type="button" data-add={id} data-name={data.name} data-price={data.price} data-size={data.size} data-img={data.image ?? ''} data-bg={data.art.bg} aria-label={`Agregar ${data.name} al pedido`}><Icon name="plus" /></button>
+    </div>
+  </div>
+</article>

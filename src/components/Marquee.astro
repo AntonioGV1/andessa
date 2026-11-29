@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+const words = ['Masa madre', 'Ingredientes andinos', 'Hecho para compartir', 'Pedidos por WhatsApp'];
+---
+<section class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marquee">
+    {[0, 1].map(() => (
+      <div class="marquee-group">
+        {words.map((w, i) => (<><span class={i % 2 ? 'o' : ''}>{w}</span><Icon name="spark" /></>))}
+      </div>
+    ))}
+  </div>
+</section>

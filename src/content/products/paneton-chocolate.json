@@ -1,0 +1,22 @@
+{
+  "name": "Panetón de Chocolate",
+  "category": "panetones",
+  "price": 52,
+  "size": "750 g",
+  "short": "Masa madre con trozos de chocolate y cacao.",
+  "description": "Masa suave con trozos de chocolate y cacao. Para quienes prefieren el panetón sin fruta.",
+  "ingredients": [
+    "Masa madre",
+    "Chocolate",
+    "Cacao"
+  ],
+  "featured": true,
+  "order": 3,
+  "art": {
+    "kind": "box",
+    "bg": "#E6C3A4",
+    "main": "#4B2B1B",
+    "accent": "#E3AC3B"
+  },
+  "tag": "Nuevo"
+}
