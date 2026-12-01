@@ -9,41 +9,84 @@ import { SITE, CATEGORIES } from '../../config/site';
 // Astro crea una página por cada archivo de src/content/products/
 export async function getStaticPaths() {
   const all = await getCollection('products');
-  return all.map((p) => ({ params: { slug: p.id }, props: { p, related: all.filter((r) => r.id !== p.id && r.data.category === p.data.category).slice(0, 4) } }));
+  // Relacionados: primero los de la misma categoría; si faltan, se completan con otros productos
+  const relatedFor = (p: any) => {
+    const others = all.filter((r) => r.id !== p.id).sort((a, b) => a.data.order - b.data.order);
+    const same = others.filter((r) => r.data.category === p.data.category);
+    return [...same, ...others.filter((r) => !same.includes(r))].slice(0, 4);
+  };
+  return all.map((p) => ({ params: { slug: p.id }, props: { p, related: relatedFor(p) } }));
 }
 const { p, related } = Astro.props;
 const d = p.data;
 const cat = CATEGORIES.find((c) => c.id === d.category)?.label;
+// Pestañas: Descripción, Beneficios, Ingredientes y Modo de uso (cada una solo si el producto tiene ese contenido)
+const tabs = [
+  { id: 'descripcion', label: 'Descripción' },
+  ...(d.benefits.length ? [{ id: 'beneficios', label: 'Beneficios' }] : []),
+  { id: 'ingredientes', label: 'Ingredientes' },
+  ...(d.usage.length ? [{ id: 'modo-de-uso', label: 'Modo de uso' }] : []),
+];
 ---
 <Layout title={d.name} description={d.short}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: d.name,
+    description: d.description,
+    image: d.image,
+    brand: { '@type': 'Brand', name: SITE.name },
+    offers: { '@type': 'Offer', priceCurrency: 'PEN', price: d.price, availability: 'https://schema.org/InStock' },
+  })} />
   <div class="wrap">
     <div class="pdp">
       <div class="pdp-art" style={`background:${d.art.bg}`}>
-        <ProductArt art={d.art} image={d.image} name={d.name} eager />
+        <ProductArt art={d.art} image={d.image} name={d.name} eager sizes="(max-width: 900px) 100vw, 50vw" />
       </div>
       <div class="pdp-info">
         <p class="crumbs"><a href="/tienda/">Tienda</a> / {cat}</p>
         <p class="accent">{cat}</p>
         <h1 class="display">{d.name}</h1>
         <div class="pdp-price"><span class="price">{SITE.currency} {d.price}</span><span>{d.size}</span></div>
-        <p>{d.description}</p>
-        <h2>Ingredientes</h2>
-        <ul class="ing-list">{d.ingredients.map((i) => <li>{i}</li>)}</ul>
+        <p class="pdp-short">{d.short}</p>
         <div class="buy-box">
           <div class="buy-row">
             <div class="qty" aria-label="Cantidad"><button type="button" data-qty="-1" aria-label="Menos">−</button><span id="pdpQty">1</span><button type="button" data-qty="1" aria-label="Más">+</button></div>
-            <button class="btn btn-solid" type="button" data-add={p.id} data-name={d.name} data-price={d.price} data-size={d.size} data-img={d.image ?? ''} data-bg={d.art.bg}><Icon name="plus" />Agregar al pedido</button>
+            <button class="btn btn-solid" type="button" data-add={p.id} data-name={d.name} data-price={d.price} data-size={d.size} data-img={d.image ? d.image.replace('.webp', '-sm.webp') : ''} data-bg={d.art.bg}><Icon name="plus" />Agregar al pedido</button>
           </div>
           <button class="btn btn-ghost btn-block" type="button" data-buy-one={p.id} data-name={d.name} data-price={d.price} data-size={d.size}><Icon name="whatsapp" />Pedir solo este por WhatsApp</button>
+        </div>
+        <div class="tabs" id="tabs">
+          <div class="tablist" role="tablist" aria-label="Información del producto">
+            {tabs.map((t, i) => <button class="tab" role="tab" type="button" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{t.label}</button>)}
+          </div>
+          <div class="panel" role="tabpanel" id="panel-descripcion" aria-labelledby="tab-descripcion"><p>{d.description}</p></div>
+          {d.benefits.length > 0 && (
+            <div class="panel" role="tabpanel" id="panel-beneficios" aria-labelledby="tab-beneficios" hidden>
+              <ul class="ticks">{d.benefits.map((b) => <li>{b}</li>)}</ul>
+            </div>
+          )}
+          <div class="panel" role="tabpanel" id="panel-ingredientes" aria-labelledby="tab-ingredientes" hidden>
+            <ul class="ing-list">{d.ingredients.map((i) => <li>{i}</li>)}</ul>
+          </div>
+          {d.usage.length > 0 && (
+            <div class="panel" role="tabpanel" id="panel-modo-de-uso" aria-labelledby="tab-modo-de-uso" hidden>
+              <ol class="steps">{d.usage.map((u) => <li>{u}</li>)}</ol>
+            </div>
+          )}
         </div>
         <p class="pdp-note">El pago y la entrega se coordinan por WhatsApp. Producto de ejemplo para el prototipo.</p>
       </div>
     </div>
     {related.length > 0 && (
       <section style="padding-bottom: clamp(3rem, 7vw, 6rem)">
-        <div class="section-head"><div><p class="accent">también te puede gustar</p><h2 class="display" data-reveal>Más de {cat}</h2></div></div>
+        <div class="section-head"><div><p class="accent">también te puede gustar</p><h2 class="display" data-reveal>Seguir viendo</h2></div></div>
         <div class="grid">{related.map((r) => <ProductCard id={r.id} data={r.data} />)}</div>
       </section>
     )}
+  </div>
+  <div class="buybar" id="buyBar">
+    <div class="buybar-info"><strong class="price">{SITE.currency} {d.price}</strong><span>{d.size}</span></div>
+    <button class="btn btn-solid" type="button" data-add={p.id} data-name={d.name} data-price={d.price} data-size={d.size} data-img={d.image ? d.image.replace('.webp', '-sm.webp') : ''} data-bg={d.art.bg}><Icon name="plus" />Agregar</button>
   </div>
 </Layout>

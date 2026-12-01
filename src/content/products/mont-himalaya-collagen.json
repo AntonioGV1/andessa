@@ -1,0 +1,38 @@
+{
+  "name": "Mont Himalaya Collagen",
+  "category": "bebidas",
+  "price": 90,
+  "size": "Bolsa y sobres",
+  "short": "Mezcla en polvo para bebida instantánea de frutas liofilizadas con colágeno.",
+  "description": "Mezcla en polvo para preparar bebida instantánea a base de frutas liofilizadas en polvo (camu camu, carambola, maracuyá), péptidos de colágeno, colágeno marino, moringa, cúrcuma y pimienta. Viene en bolsa y en sobres individuales.",
+  "ingredients": [
+    "Camu camu",
+    "Carambola",
+    "Maracuyá",
+    "Péptidos de colágeno",
+    "Colágeno marino",
+    "Moringa",
+    "Cúrcuma",
+    "Pimienta"
+  ],
+  "benefits": [
+    "Sabor frutal, listo en un momento",
+    "En bolsa y en sobres individuales para llevar",
+    "Con frutas liofilizadas"
+  ],
+  "usage": [
+    "Vierte la porción indicada en la etiqueta en un vaso.",
+    "Agrega agua fría y mezcla hasta que se disuelva.",
+    "Sirve y toma al momento."
+  ],
+  "featured": true,
+  "order": 4,
+  "image": "/img/mont-himalaya.webp",
+  "art": {
+    "kind": "bag",
+    "bg": "#F6D9B0",
+    "main": "#E3AC3B",
+    "accent": "#A8232F"
+  },
+  "tag": "Nuevo"
+}

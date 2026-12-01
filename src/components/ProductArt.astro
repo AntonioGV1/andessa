@@ -1,12 +1,14 @@
 ---
 // Muestra la foto del producto si existe; si no, dibuja una ilustración con los colores del producto.
 // Cuando tengas fotos reales, solo agrega "image" en el JSON del producto.
-interface Props { art: { kind: 'bag' | 'box' | 'jar' | 'tin'; bg: string; main: string; accent: string }; image?: string; name: string; eager?: boolean; }
-const { art, image, name, eager = false } = Astro.props;
+interface Props { art: { kind: 'bag' | 'box' | 'jar' | 'tin'; bg: string; main: string; accent: string }; image?: string; name: string; eager?: boolean; sizes?: string; }
+const { art, image, name, eager = false, sizes = '(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw' } = Astro.props;
+// Cada foto tiene una versión chica (-sm, 480 px) para tarjetas y celulares: así se descarga menos
+const small = image?.replace('.webp', '-sm.webp');
 const { kind, main, accent } = art;
 ---
 {image ? (
-  <img src={image} alt={name} width="800" height="800" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  <img src={image} srcset={`${small} 480w, ${image} 800w`} sizes={sizes} alt={name} width="800" height="800" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
 ) : (
   <svg viewBox="0 0 200 200" role="img" aria-label={name}>
     <ellipse cx="100" cy="182" rx="62" ry="8" fill="#2A160E" opacity=".18" />

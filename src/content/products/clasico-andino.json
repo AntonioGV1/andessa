@@ -22,6 +22,11 @@
     "main": "#C98A4B",
     "accent": "#A8232F"
   },
-  "tag": "Más pedido",
-  "image": "/img/bolsa-concepto.webp"
+  "image": "/img/bolsa-concepto.webp",
+  "benefits": [
+    "Masa madre fermentada con calma",
+    "Con quinua, kiwicha, cacao, arándanos y frutos secos",
+    "Tamaño de 900 g para compartir en la mesa"
+  ],
+  "tag": "Destacado"
 }

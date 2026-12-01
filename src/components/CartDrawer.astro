@@ -10,6 +10,10 @@ import Icon from './Icon.astro';
   <div class="drawer-body" id="cartBody"></div>
   <div class="drawer-foot" id="cartFoot" hidden>
     <div class="cart-total"><span>Total estimado</span><strong id="cartTotal">S/ 0</strong></div>
+    <div class="fields">
+      <label class="field"><span>Tu nombre (opcional)</span><input id="cartName" type="text" autocomplete="name" maxlength="60" /></label>
+      <label class="field"><span>Distrito o dirección de entrega (opcional)</span><input id="cartPlace" type="text" autocomplete="street-address" maxlength="120" /></label>
+    </div>
     <p class="cart-note">No se cobra en la web. Enviamos tu pedido por WhatsApp y coordinamos el pago y la entrega allí.</p>
     <button class="btn btn-solid btn-block" type="button" id="checkout"><Icon name="whatsapp" />Enviar pedido por WhatsApp</button>
   </div>

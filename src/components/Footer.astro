@@ -1,10 +1,18 @@
 ---
 import Icon from './Icon.astro';
-import { SITE } from '../config/site';
+import { SITE, NAV } from '../config/site';
 ---
 <footer class="ftr">
   <div class="wrap ftr-in">
-    <a class="logo" href="/"><Icon name="mountain" />{SITE.name}</a>
-    <small>© {new Date().getFullYear()} {SITE.name}. Precios y productos de ejemplo para el prototipo.</small>
+    <div class="ftr-brand">
+      <a class="logo" href="/"><Icon name="mountain" />{SITE.name}</a>
+      <p>{SITE.tagline}. Pedidos y consultas por WhatsApp.</p>
+    </div>
+    <nav class="ftr-nav" aria-label="Pie de página">
+      <a href="/tienda/">Tienda</a>
+      {NAV.slice(1).map((n) => <a href={n.href}>{n.label}</a>)}
+    </nav>
+    <button class="btn btn-light" type="button" data-wa-contact><Icon name="whatsapp" />Escríbenos por WhatsApp</button>
   </div>
+  <div class="wrap ftr-bottom"><small>© {new Date().getFullYear()} {SITE.name}. Precios y productos de ejemplo para el prototipo.</small></div>
 </footer>

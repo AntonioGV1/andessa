@@ -12,14 +12,23 @@
     "Arándano",
     "Calostro"
   ],
-  "tag": "Nuevo",
   "featured": true,
-  "order": 3,
+  "order": 2,
   "image": "/img/mont-protein.webp",
   "art": {
     "kind": "tin",
     "bg": "#EAD3B8",
     "main": "#4B2B1B",
     "accent": "#E3AC3B"
-  }
+  },
+  "benefits": [
+    "Se prepara al instante, sin licuadora",
+    "Con insumos liofilizados",
+    "Presentación de 450 g"
+  ],
+  "usage": [
+    "Agrega la porción indicada en la etiqueta a un vaso con agua o leche.",
+    "Mezcla hasta que se disuelva por completo.",
+    "Sirve y toma al momento."
+  ]
 }

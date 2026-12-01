@@ -5,6 +5,8 @@ import ProductCard from '../components/ProductCard.astro';
 import { CATEGORIES } from '../config/site';
 
 const all = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
+// Solo se muestran las categorías que tienen productos
+const used = CATEGORIES.filter((c) => all.some((p) => p.data.category === c.id));
 ---
 <Layout title="Tienda" description="Todos los productos de Andessa.">
   <div class="wrap page-top">
@@ -12,12 +14,28 @@ const all = (await getCollection('products')).sort((a, b) => a.data.order - b.da
     <h1 class="display" data-reveal>Tienda</h1>
   </div>
   <section class="wrap" style="padding-bottom: clamp(3rem, 7vw, 6rem)">
+    <div class="shop-tools">
+      <label class="search"><span class="sr">Buscar productos</span><input id="shopSearch" type="search" placeholder="Buscar un producto" autocomplete="off" /></label>
+      <label class="sort"><span class="sr">Ordenar por</span>
+        <select id="shopSort">
+          <option value="orden">Destacados</option>
+          <option value="menor">Precio: menor a mayor</option>
+          <option value="mayor">Precio: mayor a menor</option>
+          <option value="nombre">Nombre (A–Z)</option>
+        </select>
+      </label>
+    </div>
     <div class="filters" role="group" aria-label="Filtrar por categoría">
       <button class="chip" type="button" data-filter="todos" aria-pressed="true">Todos</button>
-      {CATEGORIES.map((c) => <button class="chip" type="button" data-filter={c.id} aria-pressed="false">{c.label}</button>)}
+      {used.map((c) => <button class="chip" type="button" data-filter={c.id} aria-pressed="false">{c.label}</button>)}
     </div>
-    <div class="grid">
-      {all.map((p) => <ProductCard id={p.id} data={p.data} />)}
+    <p class="shop-count" id="shopCount" aria-live="polite">{all.length} productos</p>
+    <div class="grid" id="shopGrid">
+      {all.map((p, i) => <ProductCard id={p.id} data={p.data} priority={i < 4} />)}
+    </div>
+    <div class="shop-empty" id="shopEmpty" hidden>
+      <p class="accent">No encontramos productos con eso</p>
+      <button class="btn btn-ghost" type="button" id="shopReset">Ver todos los productos</button>
     </div>
   </section>
 </Layout>

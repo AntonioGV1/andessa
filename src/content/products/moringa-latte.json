@@ -1,0 +1,34 @@
+{
+  "name": "Moringa Latte",
+  "category": "bebidas",
+  "price": 68,
+  "size": "315 g",
+  "short": "Mezcla en polvo para bebida instantánea de café y leche descremada, con moringa y yacón.",
+  "description": "Mezcla en polvo para preparar bebida instantánea a base de café y leche descremada, con moringa liofilizada en polvo, vitaminas, minerales y yacón. Frasco de 315 g.",
+  "ingredients": [
+    "Café",
+    "Leche descremada",
+    "Moringa liofilizada",
+    "Yacón",
+    "Vitaminas y minerales"
+  ],
+  "benefits": [
+    "Sabor a café con leche, listo en un momento",
+    "Con insumos liofilizados",
+    "Frasco de 315 g"
+  ],
+  "usage": [
+    "Vierte la porción indicada en la etiqueta en una taza.",
+    "Agrega agua caliente o leche caliente y mezcla hasta disolver.",
+    "Sírvelo caliente."
+  ],
+  "featured": false,
+  "order": 6,
+  "image": "/img/moringa-latte.webp",
+  "art": {
+    "kind": "tin",
+    "bg": "#E3C2A3",
+    "main": "#2A160E",
+    "accent": "#E3AC3B"
+  }
+}

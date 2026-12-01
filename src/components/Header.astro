@@ -11,6 +11,12 @@ const path = Astro.url.pathname;
     </nav>
     <div class="hdr-actions">
       <button class="cart-btn" type="button" id="openCart" aria-label="Abrir pedido"><Icon name="cart" /><span class="lbl">Mi pedido</span><span class="cart-count" id="cartCount" data-n="0">0</span></button>
+      <button class="menu-btn icon-btn" type="button" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileNav"><span class="bars" aria-hidden="true"></span></button>
     </div>
   </div>
+  <nav class="mnav" id="mobileNav" aria-label="Menú" hidden>
+    <div class="wrap">
+      {NAV.map((n) => <a href={n.href}>{n.label}</a>)}
+    </div>
+  </nav>
 </header>

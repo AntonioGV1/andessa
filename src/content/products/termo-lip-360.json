@@ -1,0 +1,37 @@
+{
+  "name": "Termo Lip 360",
+  "category": "infusiones",
+  "price": 60,
+  "size": "Bolsa y sobres",
+  "short": "Mezcla en polvo para bebida instantánea de té verde, negro y rojo con limón y frambuesa.",
+  "description": "Mezcla en polvo para preparar bebida instantánea a base de té verde, negro y rojo, limón, frambuesa, garcinia, vitamina B6 y cromo. Con insumos liofilizados, en bolsa y sobres individuales de 7 g.",
+  "ingredients": [
+    "Té verde",
+    "Té negro",
+    "Té rojo",
+    "Limón",
+    "Frambuesa",
+    "Garcinia",
+    "Vitamina B6",
+    "Cromo"
+  ],
+  "benefits": [
+    "Sabor cítrico, listo en un momento",
+    "Sobres individuales de 7 g para llevar",
+    "Insumos liofilizados"
+  ],
+  "usage": [
+    "Vierte la porción indicada en la etiqueta en un vaso.",
+    "Agrega agua y mezcla hasta que se disuelva.",
+    "Sírvelo al momento, con o sin hielo."
+  ],
+  "featured": false,
+  "order": 7,
+  "image": "/img/termo-lip-360.webp",
+  "art": {
+    "kind": "bag",
+    "bg": "#F2D2A4",
+    "main": "#C98A4B",
+    "accent": "#E3AC3B"
+  }
+}

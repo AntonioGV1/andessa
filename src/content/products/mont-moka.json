@@ -10,14 +10,23 @@
     "Leche descremada",
     "Cacao"
   ],
-  "tag": "Nuevo",
-  "featured": false,
-  "order": 4,
+  "featured": true,
+  "order": 3,
   "image": "/img/mont-moka.webp",
   "art": {
     "kind": "bag",
     "bg": "#E3C2A3",
     "main": "#2A160E",
     "accent": "#C98A4B"
-  }
+  },
+  "benefits": [
+    "Sabor mocaccino listo en un momento",
+    "Con insumos liofilizados",
+    "En bolsa y en sobres individuales para llevar"
+  ],
+  "usage": [
+    "Vierte la porción indicada en la etiqueta en una taza.",
+    "Agrega agua caliente o leche caliente y mezcla hasta disolver.",
+    "Sírvelo caliente y disfruta."
+  ]
 }

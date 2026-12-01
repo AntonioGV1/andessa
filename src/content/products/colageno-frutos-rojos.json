@@ -1,0 +1,38 @@
+{
+  "name": "Colágeno Frutos Rojos",
+  "category": "bebidas",
+  "price": 80,
+  "size": "Bolsa y sobres",
+  "short": "Mezcla en polvo para bebida instantánea de colágeno hidrolizado con frutos rojos.",
+  "description": "Mezcla en polvo para preparar bebida instantánea a base de colágeno hidrolizado y frutos rojos liofilizados, enriquecida con vitaminas, biotina, magnesio, zinc, yacón y stevia. Viene en bolsa y en sobres individuales.",
+  "ingredients": [
+    "Colágeno hidrolizado",
+    "Frutos rojos liofilizados",
+    "Vitaminas",
+    "Biotina",
+    "Magnesio",
+    "Zinc",
+    "Yacón",
+    "Stevia"
+  ],
+  "benefits": [
+    "Sabor a frutos rojos, listo en un momento",
+    "En bolsa y en sobres individuales para llevar",
+    "Con insumos liofilizados"
+  ],
+  "usage": [
+    "Vierte la porción indicada en la etiqueta en un vaso.",
+    "Agrega agua fría y mezcla hasta que se disuelva.",
+    "Sirve y toma al momento."
+  ],
+  "featured": false,
+  "order": 9,
+  "image": "/img/colageno-frutos-rojos.webp",
+  "art": {
+    "kind": "bag",
+    "bg": "#E6C3A4",
+    "main": "#A8232F",
+    "accent": "#F6E1CE"
+  },
+  "tag": "Nuevo"
+}

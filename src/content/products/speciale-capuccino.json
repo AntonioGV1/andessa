@@ -1,0 +1,34 @@
+{
+  "name": "Speciale Capuccino Almendrado",
+  "category": "bebidas",
+  "price": 72,
+  "size": "Bolsa y sobres",
+  "short": "Mezcla en polvo para bebida instantánea sabor capuccino con almendra.",
+  "description": "Mezcla en polvo para preparar bebida instantánea sabor capuccino almendrado, con insumos liofilizados. Viene en bolsa y en sobres individuales.",
+  "ingredients": [
+    "Café",
+    "Almendra",
+    "Moringa",
+    "Hongo reishi"
+  ],
+  "benefits": [
+    "Sabor capuccino con almendra, listo en un momento",
+    "En bolsa y en sobres individuales para llevar",
+    "Con insumos liofilizados"
+  ],
+  "usage": [
+    "Vierte la porción indicada en la etiqueta en una taza.",
+    "Agrega agua caliente o leche caliente y mezcla hasta disolver.",
+    "Sírvelo caliente."
+  ],
+  "featured": false,
+  "order": 10,
+  "image": "/img/speciale-capuccino.webp",
+  "art": {
+    "kind": "bag",
+    "bg": "#E3C2A3",
+    "main": "#2A160E",
+    "accent": "#4B2B8F"
+  },
+  "tag": "Nuevo"
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Mont Clean",
+  "category": "infusiones",
+  "price": 32,
+  "size": "30 sobres · 90 g",
+  "short": "Infusión de hierbas en 30 sobres individuales.",
+  "description": "Infusión de hierbas en caja de 30 sobres de 3 g (90 g en total). Producido y distribuido por Grupo Andessa Peruvianfoods S.A.C.",
+  "ingredients": [
+    "Manzanilla",
+    "Diente de león",
+    "Alcachofa",
+    "Menta"
+  ],
+  "benefits": [
+    "30 sobres individuales de 3 g",
+    "Fácil de preparar, solo agua caliente",
+    "Caja práctica para guardar en casa u oficina"
+  ],
+  "usage": [
+    "Coloca un sobre en una taza.",
+    "Agrega agua caliente y deja reposar unos minutos.",
+    "Retira el sobre y disfruta."
+  ],
+  "featured": false,
+  "order": 8,
+  "image": "/img/mont-clean.webp",
+  "art": {
+    "kind": "box",
+    "bg": "#EDCDB0",
+    "main": "#A8232F",
+    "accent": "#E3AC3B"
+  }
+}
