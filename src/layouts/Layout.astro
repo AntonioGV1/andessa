@@ -5,7 +5,7 @@ import Footer from '../components/Footer.astro';
 import CartDrawer from '../components/CartDrawer.astro';
 import { SITE } from '../config/site';
 interface Props { title?: string; description?: string; }
-const { title, description = 'Panetones de masa madre y productos andinos de Andessa. Arma tu pedido y envíalo por WhatsApp.' } = Astro.props;
+const { title, description = 'Productos de bienestar andino de Andessa, hechos en Lima. Arma tu pedido y envíalo por WhatsApp.' } = Astro.props;
 const full = title ? `${title} · ${SITE.name}` : `${SITE.name} · ${SITE.tagline}`;
 ---
 <!doctype html>

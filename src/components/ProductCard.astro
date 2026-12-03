@@ -7,15 +7,17 @@ const { id, data, priority = false } = Astro.props;
 const searchText = [data.name, data.short, ...data.ingredients].join(' ');
 const cat = CATEGORIES.find((c) => c.id === data.category)?.label;
 ---
-<article class="card" data-cat={data.category} data-name={data.name} data-price={data.price} data-order={data.order} data-search={searchText}>
+<article class="card" data-cat={data.category} data-name={data.name} data-price={data.price} data-order={data.order} data-search={searchText} data-tag={data.tag || ''}>
   <div class="card-art" style={`background:${data.art.bg}`}>
     {data.tag && <span class="tag">{data.tag}</span>}
+    <span class="in-cart-badge">En tu pedido</span>
     <ProductArt art={data.art} image={data.image} name={data.name} eager={priority} />
   </div>
   <div class="card-body">
     <span class="card-cat">{cat}</span>
     <h3 class="card-name"><a class="card-link" href={`/producto/${id}/`} style="text-decoration:none">{data.name}</a></h3>
     <p class="card-short">{data.short}</p>
+    <p class="card-meta">{data.size}{data.ingredients?.length ? ` · ${data.ingredients.slice(0, 2).join(', ')}` : ''}</p>
     <div class="card-foot">
       <span class="price">{SITE.currency} {data.price}</span>
       <button class="card-add" type="button" data-add={id} data-name={data.name} data-price={data.price} data-size={data.size} data-img={data.image ? data.image.replace('.webp', '-sm.webp') : ''} data-bg={data.art.bg} aria-label={`Agregar ${data.name} al pedido`}><Icon name="plus" /></button>

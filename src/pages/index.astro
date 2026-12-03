@@ -9,6 +9,22 @@ import { CATEGORIES } from '../config/site';
 const all = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
 const featured = all.filter((p) => p.data.featured).slice(0, 4);
 // Una tarjeta por categoría, con la foto de su primer producto
+// Textos de la sección Nosotros (edítalos aquí)
+const stats = [
+  { value: '10+', label: 'Años de experiencia' },
+  { value: '36', label: 'Productos activos' },
+  { value: '100%', label: 'Producción nacional' },
+  { value: 'BPM', label: 'Certificado de calidad' },
+];
+const certs = ['ISO 9001', 'HACCP', 'DIGESA', 'BPM'];
+const pillars = [
+  { title: 'Fórmulas propias', text: 'Desarrollamos nuestras fórmulas desde 2015 con ingredientes naturales de origen andino y amazónico.' },
+  { title: 'Planta propia en Lima', text: 'Planta de producción certificada en Ate, Lima. Control total desde la fabricación hasta el producto final.' },
+  { title: 'Red de mercadeo', text: 'Modelo de negocio Network Marketing activo desde 2021 con distribuidores en todo el Perú.' },
+  { title: 'Expansión global 2026', text: 'Iniciamos operaciones internacionales para llevar el bienestar andino a mercados globales.' },
+];
+const values = ['Calidad', 'Confianza', 'Bienestar', 'Innovación'];
+
 const cats = CATEGORIES.map((c) => {
   const items = all.filter((p) => p.data.category === c.id);
   return { ...c, count: items.length, first: items[0] };
@@ -23,19 +39,16 @@ const cats = CATEGORIES.map((c) => {
     </div>
     <div class="wrap hero-grid">
       <div>
-        <p class="accent">andessa · masa madre</p>
-        <h1 class="display" aria-label="Del Ande a tu mesa">
-          <span class="line"><span>Del Ande</span></span>
-          <span class="line"><span>a tu mesa</span></span>
+        <p class="accent">andessa · desde Lima al mundo</p>
+        <h1 class="display" aria-label="Bienestar andino">
+          <span class="line"><span>Bienestar</span></span>
+          <span class="line"><span>andino</span></span>
         </h1>
-        <p class="lead">Panetones de masa madre y productos con ingredientes andinos. Elige lo que quieras y envía tu pedido por WhatsApp.</p>
+        <p class="lead">Productos de bienestar con ingredientes naturales de origen andino y amazónico, hechos en Lima. Elige lo que quieras y envía tu pedido por WhatsApp.</p>
         <div class="hero-cta">
           <a class="btn btn-solid" href="/tienda/">Ver la tienda</a>
           <button class="btn btn-ghost" type="button" data-open-cart><Icon name="cart" />Mi pedido</button>
         </div>
-      </div>
-      <div class="hero-art">
-        <img src="/img/bolsa-hero.webp" width="1100" height="936" alt="Mont Panettone Masa Madre, Clásico andino, de Andessa" fetchpriority="high" decoding="async" />
       </div>
     </div>
   </section>
@@ -71,14 +84,37 @@ const cats = CATEGORIES.map((c) => {
     </div>
   </section>
 
-  <section class="section story" id="historia">
-    <div class="wrap story-grid">
-      <div class="story-art"><img src="/img/paneton-rebanada.webp" width="900" height="900" alt="Rebanada de panetón de masa madre" loading="lazy" decoding="async" /></div>
-      <div>
-        <p class="accent">nuestra historia</p>
-        <h2 class="display" data-reveal>Masa madre con calma</h2>
-        <p>Andessa nace de una idea simple: llevar a la mesa el panetón de siempre con un toque de los Andes. Fermentamos con masa madre, sin apuro, y sumamos semillas, cereales andinos, cacao, arándanos y frutos secos.</p>
-        <p>Este texto es un ejemplo para el prototipo. Aquí va la historia real de la marca.</p>
+  <section class="section about" id="nosotros">
+    <div class="wrap">
+      <div class="about-head">
+        <p class="accent">quiénes somos</p>
+        <h2 class="display" data-reveal>Bienestar desde los Andes al mundo</h2>
+        <p class="about-lead">ANDESSA es una empresa peruana dedicada a desarrollar, producir y distribuir productos de bienestar de alta calidad. Con planta propia en Ate, Lima, y más de 10 años de experiencia, transformamos la biodiversidad andina en soluciones de salud para miles de familias.</p>
+      </div>
+
+      <dl class="stats" data-reveal>
+        {stats.map((s) => <div class="stat"><dt>{s.value}</dt><dd>{s.label}</dd></div>)}
+      </dl>
+
+      <ul class="certs" aria-label="Certificaciones">
+        {certs.map((c) => <li>{c}</li>)}
+      </ul>
+
+      <div class="pillars">
+        {pillars.map((p, i) => (
+          <article class="pillar" data-reveal style={`transition-delay:${i * 70}ms`}>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="values" data-reveal>
+        <h3 class="display">Nuestros valores</h3>
+        <ul class="values-list">
+          {values.map((v) => <li class="display">{v}</li>)}
+        </ul>
+        <p class="values-note">Estándares institucionales en cada proceso — ISO 9001, BPM, HACCP y DIGESA avalan cada producto.</p>
       </div>
     </div>
   </section>

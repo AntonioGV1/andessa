@@ -39,6 +39,20 @@ function render() {
   const body = $('cartBody'), foot = $('cartFoot'), count = $('cartCount'), total = $('cartTotal');
   const n = items.reduce((s, i) => s + i.qty, 0);
   if (count) { count.textContent = String(n); count.dataset.n = String(n); }
+  // Tienda: marca los productos que ya están en el pedido y actualiza la barra de total
+  document.querySelectorAll<HTMLElement>('.card').forEach((card) => {
+    const btn = card.querySelector<HTMLElement>('[data-add]');
+    const q = items.find((i) => i.id === btn?.dataset.add)?.qty || 0;
+    card.classList.toggle('in-cart', q > 0);
+    if (btn) btn.dataset.qty = q ? String(q) : '';
+  });
+  const bar = $('shopBar');
+  if (bar) {
+    bar.classList.toggle('on', n > 0);
+    const bn = $('shopBarN'), bt = $('shopBarTotal');
+    if (bn) bn.textContent = n === 1 ? '1 producto' : `${n} productos`;
+    if (bt) bt.textContent = money(items.reduce((s, i) => s + i.qty * i.price, 0));
+  }
   if (!body || !foot) return;
   body.replaceChildren();
   if (!items.length) {
@@ -70,19 +84,23 @@ function render() {
 // Con el carrito abierto, el resto de la página queda inactivo (teclado y lectores de pantalla)
 const behind = () => document.querySelectorAll<HTMLElement>('#hdr, #top, .ftr');
 let opener: HTMLElement | null = null;
+let savedY = 0;
 function open() {
   opener = document.activeElement as HTMLElement | null;
+  savedY = window.scrollY;
   document.body.classList.add('cart-open');
   $('drawer')?.setAttribute('aria-hidden', 'false');
   behind().forEach((e) => e.setAttribute('inert', ''));
-  $('closeCart')?.focus();
+  $('closeCart')?.focus({ preventScroll: true });
 }
 function close() {
   if (!document.body.classList.contains('cart-open')) return;
   document.body.classList.remove('cart-open');
   $('drawer')?.setAttribute('aria-hidden', 'true');
   behind().forEach((e) => e.removeAttribute('inert'));
-  opener?.focus();
+  // preventScroll: sin esto el navegador lleva la página hasta el botón que abrió el pedido
+  opener?.focus({ preventScroll: true });
+  if (Math.abs(window.scrollY - savedY) > 1) window.scrollTo({ top: savedY, behavior: 'instant' as ScrollBehavior });
 }
 
 export function initCart() {

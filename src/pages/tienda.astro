@@ -2,32 +2,58 @@
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import ProductCard from '../components/ProductCard.astro';
-import { CATEGORIES } from '../config/site';
+import { CATEGORIES, SITE } from '../config/site';
 
 const all = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
 // Solo se muestran las categorías que tienen productos
 const used = CATEGORIES.filter((c) => all.some((p) => p.data.category === c.id));
+const countOf = (id: string) => all.filter((p) => p.data.category === id).length;
+const novedades = all.filter((p) => p.data.tag === 'Nuevo').length;
+const prices = all.map((p) => p.data.price);
+const minP = Math.min(...prices), maxP = Math.max(...prices);
+const sorts = [
+  { v: 'orden', l: 'Destacados' },
+  { v: 'menor', l: 'Precio: menor a mayor' },
+  { v: 'mayor', l: 'Precio: mayor a menor' },
+  { v: 'nombre', l: 'Nombre (A–Z)' },
+];
+const perks = [
+  { t: 'Pedido por WhatsApp', d: 'Armas tu pedido aquí y lo confirmamos por chat.' },
+  { t: 'Pago al coordinar', d: 'No se cobra en la web: pagas al acordar la entrega.' },
+  { t: 'Producción nacional', d: 'Elaborado en nuestra planta de Ate, Lima.' },
+];
 ---
-<Layout title="Tienda" description="Todos los productos de Andessa.">
+<Layout title="Tienda" description="Todos los productos de bienestar de Andessa: proteínas, colágenos, bebidas e infusiones con ingredientes andinos.">
   <div class="wrap page-top">
     <p class="accent">catálogo</p>
     <h1 class="display" data-reveal>Tienda</h1>
+    <p class="shop-intro">{all.length} productos andinos de bienestar, desde {SITE.currency} {minP} hasta {SITE.currency} {maxP}. Agrega lo que quieras y envía tu pedido por WhatsApp.</p>
+    <ul class="perks">
+      {perks.map((p) => <li><strong>{p.t}</strong><span>{p.d}</span></li>)}
+    </ul>
   </div>
   <section class="wrap" style="padding-bottom: clamp(3rem, 7vw, 6rem)">
     <div class="shop-tools">
       <label class="search"><span class="sr">Buscar productos</span><input id="shopSearch" type="search" placeholder="Buscar un producto" autocomplete="off" /></label>
-      <label class="sort"><span class="sr">Ordenar por</span>
-        <select id="shopSort">
-          <option value="orden">Destacados</option>
-          <option value="menor">Precio: menor a mayor</option>
-          <option value="mayor">Precio: mayor a menor</option>
-          <option value="nombre">Nombre (A–Z)</option>
+      <div class="sort" id="sortBox">
+        <span class="sr" id="sortLabel">Ordenar por</span>
+        <button class="sort-btn" type="button" id="sortBtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sortLabel sortCur"><span id="sortCur">Destacados</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <ul class="sort-menu" id="sortMenu" role="listbox" aria-labelledby="sortLabel" tabindex="-1" hidden>
+          {sorts.map((o, i) => <li role="option" id={`sortOpt${i}`} data-v={o.v} aria-selected={i === 0 ? 'true' : 'false'}><span>{o.l}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></li>)}
+        </ul>
+        <select id="shopSort" class="sr" tabindex="-1" aria-hidden="true">
+          {sorts.map((o) => <option value={o.v}>{o.l}</option>)}
         </select>
-      </label>
+      </div>
     </div>
     <div class="filters" role="group" aria-label="Filtrar por categoría">
       <button class="chip" type="button" data-filter="todos" aria-pressed="true">Todos</button>
-      {used.map((c) => <button class="chip" type="button" data-filter={c.id} aria-pressed="false">{c.label}</button>)}
+      {used.map((c) => <button class="chip" type="button" data-filter={c.id} aria-pressed="false">{c.label}<span class="chip-n">{countOf(c.id)}</span></button>)}
+      {novedades > 0 && <button class="chip" type="button" data-filter="nuevo" aria-pressed="false">Novedades<span class="chip-n">{novedades}</span></button>}
+      <div class="view" role="group" aria-label="Tipo de vista">
+        <button type="button" id="viewGrid" aria-pressed="true" aria-label="Vista en cuadrícula"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></button>
+        <button type="button" id="viewList" aria-pressed="false" aria-label="Vista en lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
     </div>
     <p class="shop-count" id="shopCount" aria-live="polite">{all.length} productos</p>
     <div class="grid" id="shopGrid">
@@ -38,4 +64,8 @@ const used = CATEGORIES.filter((c) => all.some((p) => p.data.category === c.id))
       <button class="btn btn-ghost" type="button" id="shopReset">Ver todos los productos</button>
     </div>
   </section>
+  <div class="shop-bar" id="shopBar">
+    <div><strong id="shopBarN">0 productos</strong><span>Total estimado <b id="shopBarTotal">S/ 0</b></span></div>
+    <button class="btn btn-light" type="button" data-open-cart>Ver mi pedido</button>
+  </div>
 </Layout>

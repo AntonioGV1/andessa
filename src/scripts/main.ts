@@ -45,7 +45,7 @@ if (grid) {
     let shown = 0;
     chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === cat)));
     [...cards].sort(cmp[sort?.value || 'orden']).forEach((c) => {
-      const ok = (cat === 'todos' || c.dataset.cat === cat) && (!q || norm(c.dataset.search || '').includes(q));
+      const ok = (cat === 'todos' || (cat === 'nuevo' ? c.dataset.tag === 'Nuevo' : c.dataset.cat === cat)) && (!q || norm(c.dataset.search || '').includes(q));
       c.hidden = !ok;
       if (ok) shown++;
       grid.append(c);
@@ -57,6 +57,42 @@ if (grid) {
   search?.addEventListener('input', update);
   sort?.addEventListener('change', update);
   document.getElementById('shopReset')?.addEventListener('click', () => { cat = 'todos'; if (search) search.value = ''; update(); });
+  // Menú de orden propio (el desplegable nativo no se puede diseñar)
+  const box = document.getElementById('sortBox'), sbtn = document.getElementById('sortBtn'), menu = document.getElementById('sortMenu'), cur = document.getElementById('sortCur');
+  if (box && sbtn && menu && sort) {
+    const opts = Array.from(menu.querySelectorAll<HTMLElement>('[role=option]'));
+    let act = 0;
+    const mark = (i: number) => { act = i; opts.forEach((o, k) => o.classList.toggle('act', k === i)); menu.setAttribute('aria-activedescendant', opts[i].id); };
+    const close = (focus = true) => { menu.hidden = true; sbtn.setAttribute('aria-expanded', 'false'); if (focus) sbtn.focus({ preventScroll: true }); };
+    const open = () => { menu.hidden = false; sbtn.setAttribute('aria-expanded', 'true'); mark(Math.max(0, opts.findIndex((o) => o.getAttribute('aria-selected') === 'true'))); menu.focus({ preventScroll: true }); };
+    const pick = (i: number) => {
+      opts.forEach((o, k) => o.setAttribute('aria-selected', String(k === i)));
+      if (cur) cur.textContent = opts[i].querySelector('span')!.textContent;
+      sort.value = opts[i].dataset.v!; sort.dispatchEvent(new Event('change'));
+      close();
+    };
+    sbtn.addEventListener('click', () => (menu.hidden ? open() : close()));
+    opts.forEach((o, i) => { o.addEventListener('click', () => pick(i)); o.addEventListener('mousemove', () => mark(i)); });
+    menu.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); mark((act + 1) % opts.length); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); mark((act - 1 + opts.length) % opts.length); }
+      else if (e.key === 'Home') { e.preventDefault(); mark(0); }
+      else if (e.key === 'End') { e.preventDefault(); mark(opts.length - 1); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(act); }
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
+      else if (e.key === 'Tab') close(false);
+    });
+    sbtn.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(); } });
+    document.addEventListener('click', (e) => { if (!menu.hidden && !box.contains(e.target as Node)) close(false); });
+  }
+  const vg = document.getElementById('viewGrid'), vl = document.getElementById('viewList');
+  const setView = (list: boolean) => {
+    grid.classList.toggle('is-list', list);
+    vg?.setAttribute('aria-pressed', String(!list)); vl?.setAttribute('aria-pressed', String(list));
+    try { localStorage.setItem('andessa-view', list ? 'list' : 'grid'); } catch {}
+  };
+  vg?.addEventListener('click', () => setView(false)); vl?.addEventListener('click', () => setView(true));
+  try { if (localStorage.getItem('andessa-view') === 'list') setView(true); } catch {}
   const q = new URLSearchParams(location.search).get('cat');
   if (q && [...chips].some((c) => c.dataset.filter === q)) cat = q;
   update();
