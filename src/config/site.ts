@@ -7,9 +7,10 @@ export const SITE = {
 };
 
 export const CATEGORIES = [
-  { id: 'panetones', label: 'Panetones' },
-  { id: 'bebidas', label: 'Bebidas' },
-  { id: 'infusiones', label: 'Infusiones' },
+  { id: 'inmunidad', label: 'Inmunidad y energía', desc: 'Proteína, café funcional y fórmulas para tu día a día.' },
+  { id: 'colagenos', label: 'Colágenos', desc: 'Bebidas con colágeno para piel, cabello y articulaciones.' },
+  { id: 'figura', label: 'Peso y depuración', desc: 'Té e infusión para tu figura y tu digestión.' },
+  { id: 'panetones', label: 'Panetones', desc: 'Panetón de masa madre con ingredientes andinos.' },
 ] as const;
 
 export const NAV = [

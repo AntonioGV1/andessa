@@ -1,18 +1,19 @@
 {
   "name": "Mont Panettone Clásico Andino",
   "category": "panetones",
-  "price": 58,
-  "size": "900 g",
-  "short": "Panetón de masa madre con semillas, cereales andinos, cacao, arándanos y frutos secos.",
-  "description": "La tradición del panetón con un toque andino: masa madre fermentada con calma, semillas, cereales andinos, cacao, arándanos y frutos secos. Ideal para compartir en la mesa.",
+  "price": 40,
+  "size": "Bolsa 900 g",
+  "short": "Tradición que nutre, sabor que inspira.",
+  "description": "Descubre el encanto de la Navidad con Mont Panettone Clásico Andino, una deliciosa fusión entre la receta tradicional y los ingredientes más valiosos de los Andes. Elaborado con masa madre, harinas de chía, linaza y quinua, además de nutritivos nibs de cacao, aceites naturales y una mezcla única de arándano, mora, sauco y frutos secos, este panettone eleva tu celebración a un nivel superior.",
   "ingredients": [
-    "Masa madre",
-    "Quinua",
-    "Kiwicha",
-    "Cacao",
+    "Panetón de harina de trigo con masa madre",
+    "Harinas de chía, linaza y quinua",
+    "Nibs de cacao",
+    "Aceite de coco y sacha inchi",
     "Arándanos",
-    "Frutos secos",
-    "Semillas"
+    "Moras",
+    "Saucos",
+    "Frutos secos"
   ],
   "featured": true,
   "order": 1,
@@ -24,9 +25,12 @@
   },
   "image": "/img/bolsa-concepto.webp",
   "benefits": [
-    "Masa madre fermentada con calma",
-    "Con quinua, kiwicha, cacao, arándanos y frutos secos",
-    "Tamaño de 900 g para compartir en la mesa"
+    "Rico en fibra, favorece la digestión.",
+    "Fuente natural de antioxidantes.",
+    "Eleva el estado de ánimo de forma natural.",
+    "Contribuye a proteger las células del daño oxidativo.",
+    "Mejora la saciedad y ayuda al rendimiento diario."
   ],
-  "tag": "Destacado"
+  "tag": "Destacado",
+  "usage": []
 }

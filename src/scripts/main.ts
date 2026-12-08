@@ -98,6 +98,19 @@ if (grid) {
   update();
 }
 
+// Presentaciones con otro precio (página de producto)
+document.querySelectorAll<HTMLElement>('[data-variant]').forEach((v) => v.addEventListener('click', () => {
+  document.querySelectorAll<HTMLElement>('[data-variant]').forEach((o) => o.setAttribute('aria-pressed', String(o === v)));
+  const price = v.dataset.vprice!, size = v.dataset.vsize!, i = v.dataset.variant!;
+  document.querySelectorAll<HTMLElement>('[data-base]').forEach((b) => {
+    const id = i === '0' ? b.dataset.base! : `${b.dataset.base}-v${i}`;
+    if (b.dataset.add !== undefined) b.dataset.add = id; else b.dataset.buyOne = id;
+    b.dataset.price = price; b.dataset.size = size;
+  });
+  document.querySelectorAll('[data-v-price]').forEach((e) => (e.textContent = `S/ ${price}`));
+  document.querySelectorAll('[data-v-size]').forEach((e) => (e.textContent = size));
+}));
+
 // Cantidad en la página de producto
 const qtyEl = document.getElementById('pdpQty');
 document.querySelectorAll<HTMLButtonElement>('[data-qty]').forEach((b) =>

@@ -47,14 +47,19 @@ const tabs = [
         <p class="crumbs"><a href="/tienda/">Tienda</a> / {cat}</p>
         <p class="accent">{cat}</p>
         <h1 class="display">{d.name}</h1>
-        <div class="pdp-price"><span class="price">{SITE.currency} {d.price}</span><span>{d.size}</span></div>
+        <div class="pdp-price"><span class="price" data-v-price>{SITE.currency} {d.price}</span><span data-v-size>{d.size}</span></div>
+        {d.variants.length > 1 && (
+          <div class="variants" role="group" aria-label="Presentación">
+            {d.variants.map((v, i) => <button class="chip" type="button" data-variant={i} data-vprice={v.price} data-vsize={v.size} aria-pressed={i === 0 ? 'true' : 'false'}>{v.label}<span class="chip-n">{SITE.currency} {v.price}</span></button>)}
+          </div>
+        )}
         <p class="pdp-short">{d.short}</p>
         <div class="buy-box">
           <div class="buy-row">
             <div class="qty" aria-label="Cantidad"><button type="button" data-qty="-1" aria-label="Menos">−</button><span id="pdpQty">1</span><button type="button" data-qty="1" aria-label="Más">+</button></div>
-            <button class="btn btn-solid" type="button" data-add={p.id} data-name={d.name} data-price={d.price} data-size={d.size} data-img={d.image ? d.image.replace('.webp', '-sm.webp') : ''} data-bg={d.art.bg}><Icon name="plus" />Agregar al pedido</button>
+            <button class="btn btn-solid" type="button" data-add={p.id} data-base={p.id} data-name={d.name} data-price={d.price} data-size={d.size} data-img={d.image ? d.image.replace('.webp', '-sm.webp') : ''} data-bg={d.art.bg}><Icon name="plus" />Agregar al pedido</button>
           </div>
-          <button class="btn btn-ghost btn-block" type="button" data-buy-one={p.id} data-name={d.name} data-price={d.price} data-size={d.size}><Icon name="whatsapp" />Pedir solo este por WhatsApp</button>
+          <button class="btn btn-ghost btn-block" type="button" data-buy-one={p.id} data-base={p.id} data-name={d.name} data-price={d.price} data-size={d.size}><Icon name="whatsapp" />Pedir solo este por WhatsApp</button>
         </div>
         <div class="tabs" id="tabs">
           <div class="tablist" role="tablist" aria-label="Información del producto">
@@ -86,7 +91,7 @@ const tabs = [
     )}
   </div>
   <div class="buybar" id="buyBar">
-    <div class="buybar-info"><strong class="price">{SITE.currency} {d.price}</strong><span>{d.size}</span></div>
-    <button class="btn btn-solid" type="button" data-add={p.id} data-name={d.name} data-price={d.price} data-size={d.size} data-img={d.image ? d.image.replace('.webp', '-sm.webp') : ''} data-bg={d.art.bg}><Icon name="plus" />Agregar</button>
+    <div class="buybar-info"><strong class="price" data-v-price>{SITE.currency} {d.price}</strong><span data-v-size>{d.size}</span></div>
+    <button class="btn btn-solid" type="button" data-add={p.id} data-base={p.id} data-name={d.name} data-price={d.price} data-size={d.size} data-img={d.image ? d.image.replace('.webp', '-sm.webp') : ''} data-bg={d.art.bg}><Icon name="plus" />Agregar</button>
   </div>
 </Layout>

@@ -1,26 +1,32 @@
 {
   "name": "Vital Hemo",
-  "category": "bebidas",
-  "price": 75,
-  "size": "Bolsa y sobres",
-  "short": "Mezcla en polvo para bebida instantánea con calostro, espirulina, hierro hemínico y moringa.",
-  "description": "Mezcla en polvo para preparar bebida instantánea con calostro, espirulina, hierro hemínico y moringa, enriquecida con vitaminas y minerales. Viene en bolsa y en sobres individuales.",
+  "category": "inmunidad",
+  "price": 180,
+  "size": "Doypack · 25 sachets",
+  "short": "Fórmula avanzada para una salud óptima.",
+  "description": "Exclusiva combinación de ingredientes diseñada para fortalecer tu organismo, optimizando la producción de glóbulos rojos y mejorando la oxigenación celular. Su poderosa fórmula combate la fatiga, previene la anemia y promueve un sistema inmunológico fuerte.",
   "ingredients": [
-    "Calostro",
-    "Espirulina",
     "Hierro hemínico",
-    "Moringa",
-    "Vitaminas y minerales"
+    "Espirulina",
+    "Calostro de bovino",
+    "Fibra de avena",
+    "Extracto de moringa",
+    "Fibra de yacón en polvo",
+    "Ginkgo biloba",
+    "Glucósidos de steviol",
+    "Mezcla de vitaminas y minerales (B, zinc, magnesio, selenio, potasio, fósforo)"
   ],
   "benefits": [
-    "Se prepara al instante, sin licuadora",
-    "En bolsa y en sobres individuales para llevar",
-    "Insumos liofilizados"
+    "Aumenta los niveles de hierro, ayudando a combatir la anemia y la fatiga crónica.",
+    "Mejora la concentración y la memoria, gracias a su contenido de ginkgo biloba.",
+    "Refuerza el sistema inmunológico.",
+    "Favorece la salud cardiovascular.",
+    "Regula la digestión, promoviendo un intestino saludable.",
+    "Incrementa la energía y el rendimiento físico, ideal para un estilo de vida activo."
   ],
   "usage": [
-    "Vierte la porción indicada en la etiqueta en un vaso.",
-    "Agrega agua o la bebida que prefieras y mezcla hasta disolver.",
-    "Sirve y toma al momento."
+    "Disuelve 1 sachet en agua caliente o fría.",
+    "Remueve y disuelve de forma homogénea."
   ],
   "featured": false,
   "order": 5,

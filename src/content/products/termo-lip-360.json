@@ -1,29 +1,32 @@
 {
   "name": "Termo Lip 360",
-  "category": "infusiones",
-  "price": 60,
-  "size": "Bolsa y sobres",
-  "short": "Mezcla en polvo para bebida instantánea de té verde, negro y rojo con limón y frambuesa.",
-  "description": "Mezcla en polvo para preparar bebida instantánea a base de té verde, negro y rojo, limón, frambuesa, garcinia, vitamina B6 y cromo. Con insumos liofilizados, en bolsa y sobres individuales de 7 g.",
+  "category": "figura",
+  "price": 130,
+  "size": "Doypack · 30 sachets",
+  "short": "Mejora tu figura y gana energía naturalmente.",
+  "description": "Disfruta de una deliciosa bebida natural con una fórmula única que combina extractos de té (rojo, negro y verde), garcinia cambogia y café verde. Este producto actúa como un potente metabolizador que transforma la grasa corporal en energía a través de la termogénesis, promoviendo así la pérdida de peso y la reducción de medidas de manera natural.",
   "ingredients": [
-    "Té verde",
-    "Té negro",
-    "Té rojo",
-    "Limón",
-    "Frambuesa",
-    "Garcinia",
-    "Vitamina B6",
-    "Cromo"
+    "Extracto de mix de tés (rojo, negro y verde)",
+    "Garcinia cambogia",
+    "Café verde",
+    "Limón y durazno liofilizados",
+    "Ácido alfa lipoico",
+    "Aminoácidos",
+    "Complejo B",
+    "Cromo",
+    "Yacón",
+    "Stevia"
   ],
   "benefits": [
-    "Sabor cítrico, listo en un momento",
-    "Sobres individuales de 7 g para llevar",
-    "Insumos liofilizados"
+    "Actúa como poderoso metabolizador de grasa.",
+    "Quema grasa de manera natural y previene el hígado graso.",
+    "Ayuda a controlar y eliminar los radicales libres debido a su alto contenido de antioxidantes.",
+    "Contribuye a la pérdida de peso y reducción de medidas de forma natural.",
+    "Coadyuva de manera natural en la prevención de trombosis, formación de coágulos, angina de pecho, derrames cerebrales e infartos."
   ],
   "usage": [
-    "Vierte la porción indicada en la etiqueta en un vaso.",
-    "Agrega agua y mezcla hasta que se disuelva.",
-    "Sírvelo al momento, con o sin hielo."
+    "Disuelve 1 sachet en agua caliente o fría.",
+    "Remueve y disuelve de forma homogénea."
   ],
   "featured": false,
   "order": 7,

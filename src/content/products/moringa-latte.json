@@ -1,26 +1,34 @@
 {
   "name": "Moringa Latte",
-  "category": "bebidas",
-  "price": 68,
-  "size": "315 g",
-  "short": "Mezcla en polvo para bebida instantánea de café y leche descremada, con moringa y yacón.",
-  "description": "Mezcla en polvo para preparar bebida instantánea a base de café y leche descremada, con moringa liofilizada en polvo, vitaminas, minerales y yacón. Frasco de 315 g.",
+  "category": "inmunidad",
+  "price": 100,
+  "size": "Frasco 315 g",
+  "short": "La excusa perfecta para cuidar tu salud.",
+  "description": "Este delicioso café, sin calorías, incluye moringa, leche de coco y almendra, y derivados de nueces. Además de su dulce sabor, mejora la salud de forma natural.",
   "ingredients": [
-    "Café",
-    "Leche descremada",
-    "Moringa liofilizada",
-    "Yacón",
-    "Vitaminas y minerales"
+    "Café instantáneo liofilizado",
+    "Leche de coco",
+    "Leche de almendra",
+    "Suero de leche",
+    "Moringa",
+    "Nueces de árbol",
+    "Mix de vitaminas",
+    "Mix de minerales",
+    "Stevia en polvo"
   ],
   "benefits": [
-    "Sabor a café con leche, listo en un momento",
-    "Con insumos liofilizados",
-    "Frasco de 315 g"
+    "Potencia la resistencia física y mental.",
+    "La moringa aporta antioxidantes que fortalecen el sistema inmune.",
+    "Regula de forma natural el azúcar en sangre, el colesterol y la hipertensión.",
+    "Alivia los síntomas y la severidad del asma.",
+    "Ayuda a regular el pH del organismo y combate infecciones.",
+    "Actúa como potente antioxidante, beneficiando el colesterol y el hígado graso."
   ],
   "usage": [
-    "Vierte la porción indicada en la etiqueta en una taza.",
-    "Agrega agua caliente o leche caliente y mezcla hasta disolver.",
-    "Sírvelo caliente."
+    "Agrega 1 scoop de Moringa Latte.",
+    "Mezcla con 200 ml de agua.",
+    "Disuelve durante 10 segundos.",
+    "Toma Moringa Latte diariamente."
   ],
   "featured": false,
   "order": 6,

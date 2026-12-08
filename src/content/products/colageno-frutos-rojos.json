@@ -1,29 +1,34 @@
 {
   "name": "Colágeno Frutos Rojos",
-  "category": "bebidas",
-  "price": 80,
-  "size": "Bolsa y sobres",
-  "short": "Mezcla en polvo para bebida instantánea de colágeno hidrolizado con frutos rojos.",
-  "description": "Mezcla en polvo para preparar bebida instantánea a base de colágeno hidrolizado y frutos rojos liofilizados, enriquecida con vitaminas, biotina, magnesio, zinc, yacón y stevia. Viene en bolsa y en sobres individuales.",
+  "category": "colagenos",
+  "price": 185,
+  "size": "Doypack · 30 sachets",
+  "short": "Prolonga tu juventud de manera natural.",
+  "description": "Exquisita bebida con colágeno doblemente hidrolizado para mejorar su absorción, enriquecida con sabores de frutos rojos liofilizados. Beneficia la piel, cabello, uñas y articulaciones para una apariencia radiante y saludable y siempre joven.",
   "ingredients": [
-    "Colágeno hidrolizado",
-    "Frutos rojos liofilizados",
-    "Vitaminas",
-    "Biotina",
-    "Magnesio",
-    "Zinc",
-    "Yacón",
-    "Stevia"
+    "Colágeno doble hidrolizado",
+    "Fresa",
+    "Camu",
+    "Cereza",
+    "Frambuesa",
+    "Arándano",
+    "Vitaminas (A, C, D, E)",
+    "Complejo B",
+    "Minerales (hierro, calcio, fósforo, magnesio, potasio, yodo)",
+    "Fibra",
+    "Probióticos",
+    "Yacón"
   ],
   "benefits": [
-    "Sabor a frutos rojos, listo en un momento",
-    "En bolsa y en sobres individuales para llevar",
-    "Con insumos liofilizados"
+    "Mejora la elasticidad de la piel, fortalece el cuero cabelludo y las uñas.",
+    "Proporciona una alta concentración de antioxidantes gracias a los frutos rojos liofilizados.",
+    "Contribuye a la prevención del desgaste de las articulaciones.",
+    "Ayuda en la rehabilitación del sistema circulatorio.",
+    "Contribuye a prevenir el envejecimiento prematuro."
   ],
   "usage": [
-    "Vierte la porción indicada en la etiqueta en un vaso.",
-    "Agrega agua fría y mezcla hasta que se disuelva.",
-    "Sirve y toma al momento."
+    "Disuelve 1 sachet en agua caliente o fría.",
+    "Remueve y disuelve de forma homogénea."
   ],
   "featured": false,
   "order": 9,

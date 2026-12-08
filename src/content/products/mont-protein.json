@@ -1,16 +1,21 @@
 {
   "name": "Mont Protein",
-  "category": "bebidas",
-  "price": 85,
-  "size": "450 g",
-  "short": "Mezcla en polvo para bebida instantánea con almendra y arándano.",
-  "description": "Mezcla en polvo para bebida instantánea a base de proteína de suero de leche, leche descremada, almendra, arándano y calostro, con insumos liofilizados. Se prepara en un momento.",
+  "category": "inmunidad",
+  "price": 160,
+  "size": "Frasco 450 g",
+  "short": "Potencia tu sistema inmunológico de manera natural.",
+  "description": "Delicioso batido proteico de alta calidad y valor biológico, ideal para complementar una nutrición diaria saludable. Fortalece el sistema inmunológico con proteína BIPRO, aminoácidos esenciales y micronutrientes. Su fórmula con cañihua y almendra liofilizada lo convierte en un potente antioxidante y antienvejecimiento.",
   "ingredients": [
-    "Proteína de suero de leche",
-    "Leche descremada",
-    "Almendra",
-    "Arándano",
-    "Calostro"
+    "Almendra liofilizada",
+    "Cañihua liofilizada",
+    "Suero de leche 97% Bipro",
+    "Avena integral",
+    "Minerales (sodio, potasio, hierro y calcio)",
+    "Vitaminas (A, C, B6 y B12)",
+    "Ácido oleico",
+    "Ácidos linoleicos",
+    "Fibra",
+    "Stevia"
   ],
   "featured": true,
   "order": 2,
@@ -22,13 +27,14 @@
     "accent": "#E3AC3B"
   },
   "benefits": [
-    "Se prepara al instante, sin licuadora",
-    "Con insumos liofilizados",
-    "Presentación de 450 g"
+    "Revitaliza y fortalece el sistema inmunológico gracias a sus componentes nutracéuticos.",
+    "Mejora la digestión y la asimilación de nutrientes gracias a su alta concentración de prebióticos y probióticos.",
+    "Favorece la regeneración celular y el crecimiento muscular, promoviendo un rendimiento físico superior."
   ],
   "usage": [
-    "Agrega la porción indicada en la etiqueta a un vaso con agua o leche.",
-    "Mezcla hasta que se disuelva por completo.",
-    "Sirve y toma al momento."
+    "Agrega 1 scoop de Mont Protein.",
+    "Mezcla con 200 ml de agua.",
+    "Disuelve durante 10 segundos.",
+    "Toma Mont Protein diariamente."
   ]
 }

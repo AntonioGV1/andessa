@@ -1,14 +1,22 @@
 {
   "name": "Mont Moka",
-  "category": "bebidas",
-  "price": 70,
-  "size": "Bolsa",
-  "short": "Café mocaccino instantáneo en polvo, en bolsa y sobre individual.",
-  "description": "Mezcla en polvo para preparar bebida instantánea de café mocaccino, con insumos liofilizados. Viene en bolsa y también en sobres individuales.",
+  "category": "inmunidad",
+  "price": 164,
+  "size": "Doypack · 25 sachets",
+  "short": "Nutrición inteligente para tu día a día.",
+  "description": "Mont Moka mezcla café y superalimentos para brindar energía limpia, mejor enfoque y digestión equilibrada, además de apoyar defensas y metabolismo.",
   "ingredients": [
-    "Café",
+    "Café liofilizado",
+    "Cacao",
     "Leche descremada",
-    "Cacao"
+    "Pulpa liofilizada de coco",
+    "Ganoderma liofilizado en polvo",
+    "Moringa en polvo",
+    "Miel de algarrobo",
+    "Liofilizado de sacha inchi en polvo",
+    "Fibra en polvo de quinua y cañihua",
+    "Yacón liofilizado en polvo",
+    "Glicósidos de steviol SIN 960"
   ],
   "featured": true,
   "order": 3,
@@ -20,13 +28,17 @@
     "accent": "#C98A4B"
   },
   "benefits": [
-    "Sabor mocaccino listo en un momento",
-    "Con insumos liofilizados",
-    "En bolsa y en sobres individuales para llevar"
+    "Aporta energía limpia y sostenida.",
+    "Mejora el enfoque y la claridad mental.",
+    "Fortalece el sistema inmune.",
+    "Aporta grasas saludables y proteínas vegetales.",
+    "Mejora el tránsito intestinal y la digestión.",
+    "Contribuye al control del apetito.",
+    "Ayuda al equilibrio metabólico.",
+    "Ideal como bebida funcional diaria."
   ],
   "usage": [
-    "Vierte la porción indicada en la etiqueta en una taza.",
-    "Agrega agua caliente o leche caliente y mezcla hasta disolver.",
-    "Sírvelo caliente y disfruta."
+    "Disuelve 1 sachet en agua caliente o fría.",
+    "Remueve y disuelve de forma homogénea."
   ]
 }

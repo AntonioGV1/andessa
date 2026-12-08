@@ -1,29 +1,38 @@
 {
-  "name": "Mont Himalaya Collagen",
-  "category": "bebidas",
-  "price": 90,
-  "size": "Bolsa y sobres",
-  "short": "Mezcla en polvo para bebida instantánea de frutas liofilizadas con colágeno.",
-  "description": "Mezcla en polvo para preparar bebida instantánea a base de frutas liofilizadas en polvo (camu camu, carambola, maracuyá), péptidos de colágeno, colágeno marino, moringa, cúrcuma y pimienta. Viene en bolsa y en sobres individuales.",
+  "name": "Mont Himalaya",
+  "category": "colagenos",
+  "price": 138,
+  "size": "Frasco 300 g",
+  "short": "Cuida y protege tus articulaciones naturalmente.",
+  "description": "Bebida refrescante y deliciosa con colágeno doblemente hidrolizado, camu camu, maracuyá, cúrcuma y pimienta negra, que ayudan a reducir el avance de la artritis en las articulaciones y a aliviar los dolores de forma natural.",
   "ingredients": [
-    "Camu camu",
+    "Colágeno doblemente hidrolizado",
+    "Camu",
     "Carambola",
     "Maracuyá",
-    "Péptidos de colágeno",
-    "Colágeno marino",
     "Moringa",
     "Cúrcuma",
-    "Pimienta"
+    "Pimienta negra",
+    "MSM",
+    "Glucosamina",
+    "Condroitina",
+    "Yacón",
+    "Complejo B",
+    "Stevia"
   ],
   "benefits": [
-    "Sabor frutal, listo en un momento",
-    "En bolsa y en sobres individuales para llevar",
-    "Con frutas liofilizadas"
+    "Refuerza huesos, tendones, ligamentos y cartílagos.",
+    "Contribuye a la prevención y alivio de los síntomas de la osteoporosis.",
+    "Disminuye el dolor y la inflamación derivados del desgaste articular.",
+    "Reduce las arrugas y líneas de expresión en la piel.",
+    "Fortalece el sistema de defensa del cuerpo."
   ],
   "usage": [
-    "Vierte la porción indicada en la etiqueta en un vaso.",
-    "Agrega agua fría y mezcla hasta que se disuelva.",
-    "Sirve y toma al momento."
+    "Frasco: agrega 1 scoop de Mont Himalaya.",
+    "Mezcla con 200 ml de agua.",
+    "Disuelve durante 10 segundos.",
+    "Toma Mont Himalaya diariamente.",
+    "Doypack: disuelve 1 sachet en agua caliente o fría y remueve de forma homogénea."
   ],
   "featured": true,
   "order": 4,

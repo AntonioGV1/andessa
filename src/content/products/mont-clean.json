@@ -1,25 +1,33 @@
 {
   "name": "Mont Clean",
-  "category": "infusiones",
-  "price": 32,
-  "size": "30 sobres · 90 g",
-  "short": "Infusión de hierbas en 30 sobres individuales.",
-  "description": "Infusión de hierbas en caja de 30 sobres de 3 g (90 g en total). Producido y distribuido por Grupo Andessa Peruvianfoods S.A.C.",
+  "category": "figura",
+  "price": 95,
+  "size": "Caja · 30 sachets",
+  "short": "Infusión depurativa que revitaliza y renueva tu organismo.",
+  "description": "Exquisita fórmula de tés herbales diseñada para desintoxicar y depurar el organismo, mejorando la digestión, gracias a que combina plantas tradicionales que actúan como depuradores sanguíneos, renales y hepáticos, además de ser un excelente diurético y desinflamante gástrico.",
   "ingredients": [
-    "Manzanilla",
-    "Diente de león",
     "Alcachofa",
-    "Menta"
+    "Diente de león",
+    "Culén",
+    "Té rojo",
+    "Cáscara sagrada",
+    "Borraja",
+    "Manzanilla",
+    "Manayupa",
+    "Menta negra",
+    "Stevia"
   ],
   "benefits": [
-    "30 sobres individuales de 3 g",
-    "Fácil de preparar, solo agua caliente",
-    "Caja práctica para guardar en casa u oficina"
+    "Favorece el funcionamiento óptimo del sistema digestivo y facilita la adecuada depuración intestinal.",
+    "Alivia el estreñimiento y regula los problemas gastrointestinales de manera natural.",
+    "Reduce la inflamación de las hemorroides, gracias a sus propiedades naturales.",
+    "Previene el desarrollo de parásitos intestinales.",
+    "Ayuda naturalmente a desintoxicar el hígado."
   ],
   "usage": [
-    "Coloca un sobre en una taza.",
-    "Agrega agua caliente y deja reposar unos minutos.",
-    "Retira el sobre y disfruta."
+    "Agrega el sobre en agua caliente a 75 °C.",
+    "Mezcla con 200 ml de agua.",
+    "Toma Mont Clean caliente diariamente."
   ],
   "featured": false,
   "order": 8,

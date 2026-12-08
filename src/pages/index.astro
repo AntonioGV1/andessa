@@ -76,7 +76,7 @@ const cats = CATEGORIES.map((c) => {
       <div class="cats">
         {cats.map((c) => (
           <a class="cat-tile" href={`/tienda/?cat=${c.id}`} style={`background:${c.first.data.art.bg}`}>
-            <span class="cat-text"><span class="cat-name display">{c.label}</span><span class="cat-count">{c.count} {c.count === 1 ? 'producto' : 'productos'}</span></span>
+            <span class="cat-text"><span class="cat-name display">{c.label}</span><span class="cat-desc">{c.desc}</span><span class="cat-count">{c.count} {c.count === 1 ? 'producto' : 'productos'}</span></span>
             {c.first.data.image && <img src={c.first.data.image.replace('.webp', '-sm.webp')} alt="" width="480" height="480" loading="lazy" decoding="async" />}
           </a>
         ))}

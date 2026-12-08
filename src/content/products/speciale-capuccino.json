@@ -1,25 +1,32 @@
 {
-  "name": "Speciale Capuccino Almendrado",
-  "category": "bebidas",
-  "price": 72,
-  "size": "Bolsa y sobres",
-  "short": "Mezcla en polvo para bebida instantánea sabor capuccino con almendra.",
-  "description": "Mezcla en polvo para preparar bebida instantánea sabor capuccino almendrado, con insumos liofilizados. Viene en bolsa y en sobres individuales.",
+  "name": "Speciale Cappuccino Almendrado",
+  "category": "inmunidad",
+  "price": 209,
+  "size": "Doypack · 25 sachets",
+  "short": "Fortalece y equilibra tu sistema inmunológico.",
+  "description": "Café 100% peruano arábico con ganoderma lucidum, moringa y algarrobo, fórmula que une el secreto de la longevidad (ganoderma lucidum) conocido por su poder antioxidante celular y enriquecido con calcio, hierro, proteínas y vitaminas.",
   "ingredients": [
-    "Café",
-    "Almendra",
-    "Moringa",
-    "Hongo reishi"
+    "Extracto de moringa",
+    "Extracto de ganoderma",
+    "Almendra liofilizada",
+    "Algarrobina",
+    "Café 100% peruano arábico liofilizado",
+    "Complejo B",
+    "Probióticos",
+    "Yacón liofilizado",
+    "Stevia"
   ],
   "benefits": [
-    "Sabor capuccino con almendra, listo en un momento",
-    "En bolsa y en sobres individuales para llevar",
-    "Con insumos liofilizados"
+    "Mejora el rendimiento cognitivo, la alerta, la atención y la concentración.",
+    "Alta concentración de antioxidantes que protegen ante los problemas cardíacos.",
+    "Contiene agentes anticancerígenos y antiinflamatorios.",
+    "Mejora la calidad del sueño.",
+    "Fortalece el sistema óseo gracias al alto contenido de calcio que contiene la moringa.",
+    "Combate y previene problemas hormonales como quistes, miomas y fibromas uterinos."
   ],
   "usage": [
-    "Vierte la porción indicada en la etiqueta en una taza.",
-    "Agrega agua caliente o leche caliente y mezcla hasta disolver.",
-    "Sírvelo caliente."
+    "Disuelve 1 sachet en agua caliente o fría.",
+    "Remueve y disuelve de forma homogénea."
   ],
   "featured": false,
   "order": 10,
@@ -30,5 +37,17 @@
     "main": "#2A160E",
     "accent": "#4B2B8F"
   },
-  "tag": "Nuevo"
+  "tag": "Nuevo",
+  "variants": [
+    {
+      "label": "25 sachets",
+      "price": 209,
+      "size": "Doypack · 25 sachets"
+    },
+    {
+      "label": "20 sachets",
+      "price": 171,
+      "size": "Doypack · 20 sachets"
+    }
+  ]
 }
